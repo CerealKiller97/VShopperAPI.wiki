@@ -1,8 +1,4 @@
-### Welcome to the VShopperAPI wiki!
+### Dobro dosli na VShopperAPI wiki stranicu.
 
-Routes: 
+Dijagram baze:
 
-/api
-***
-
-***
