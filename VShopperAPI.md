@@ -2,4 +2,3 @@
 
 Dijagram baze:
 
-['/home/cerealkiller/Pictures/vshopper.png']
