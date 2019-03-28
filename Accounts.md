@@ -168,9 +168,9 @@ fetch(url, {
 
 #### Query Parameters
 
-Parameter| Type | Status    | Description              | 
---------:|-----:| ---------:| ------------------------:| 
-    id   |  int    |  required | The id of the account |
+|Parameter| Type | Status    | Description              | 
+|--------:|-----:| ---------:| ------------------------:| 
+|    id   |  int |  required | The id of the account    |
 
 <!-- END_9b44b4cf3baf08caef7a0b0feb798b91 -->
 
