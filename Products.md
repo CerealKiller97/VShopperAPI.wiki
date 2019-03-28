@@ -6,6 +6,8 @@
 
 [**ROUTE**] `GET api/products`
 
+- Default perPage is **50**
+
 **Query parameters**
 
 |Parameter | Type    | Status |       Description             |
@@ -263,7 +265,9 @@
 
 > Response (409):
 ```json
-  "error": "One of categories does not exist"
+  {
+    "error": "One or more categories doesn't exist"
+  }
 ```
 
 <!-- END_b7842ce7893c09eb3c53713f82c2e12d -->
@@ -272,49 +276,19 @@
 ## Remove the specific product
 
 
+[**ROUTE**] `DELETE api/products/{id}`
 
+**Query parameters**
 
-[**ROUTE**] `DELETE api/products/{product}`
+|Parameter|Type  |  Status   |      Description            |
+|--------:|-----:|----------:|----------------------------:|
+| id      | int  | required  | Represents an id of product |
 
+> Response (204): [No Content]
 
-<!-- END_1d809ca5e8b10fa7fdc75d04506a55ea -->
-
-<!-- START_109013899e0bc43247b0f00b67f889cf -->
-## Get all categories for authenticated user. There are some default categories. Default per page is 50
-
-@queryParam name string optional The name of the categories.
-
-> Example request:
-
-```bash
-curl -X GET -G "http://localhost/api/categories" 
-```
-
-```javascript
-const url = new URL("http://localhost/api/categories");
-
-    let params = {
-            "perPage": "11",
-        };
-    Object.keys(params).forEach(key => url.searchParams.append(key, params[key]));
-
-let headers = {
-    "Accept": "application/json",
-    "Content-Type": "application/json",
-}
-
-fetch(url, {
-    method: "GET",
-    headers: headers,
-})
-    .then(response => response.json())
-    .then(json => console.log(json));
-```
-
-> Example response (401):
-
+> Response (404):
 ```json
-{
-    "message": "Unauthenticated."
-}
+  {
+    "error": "Product not found"
+  }
 ```
