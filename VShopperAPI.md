@@ -2,10 +2,9 @@
 
 ### Routes:
 * [Accounts](https://github.com/CerealKiller97/VShopperAPI/wiki/VShopperAPI/#accounts)
-* Products
-* Categories
-
-Welcome to VShopperAPI reference.
+* [Products](https://github.com/CerealKiller97/VShopperAPI/wiki/VShopperAPI/#products)
+* [Categories](https://github.com/CerealKiller97/VShopperAPI/wiki/VShopperAPI/#categories)
+* [Brands](https://github.com/CerealKiller97/VShopperAPI/wiki/VShopperAPI/#brands)
 
 ## **Disclaimer: all routes require Bearer Token autorization header**
 
