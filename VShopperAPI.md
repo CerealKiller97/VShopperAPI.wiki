@@ -183,9 +183,9 @@ fetch(url, {
 
 #### Query Parameters
 
-Parameter | Status | Description
---------- | ------- | ------- | -----------
-    id |  required  | The id of the account
+Parameter| Type | Status    | Description              | 
+--------:|-----:| ---------:| ------------------------:| 
+    id   |  int    |  required | The id of the account |
 
 <!-- END_9b44b4cf3baf08caef7a0b0feb798b91 -->
 
@@ -224,12 +224,10 @@ fetch(url, {
     .then(json => console.log(json));
 ```
 
-> Example response (204):
+> Response (204) [No Content]
 
-```json
-{}
-```
-> Example response (500):
+
+>  Response (500):
 
 ```json
 {
@@ -244,11 +242,11 @@ fetch(url, {
 
 #### Body Parameters
 
-Parameter | Type | Status | Description
---------- | ------- | ------- | ------- | -----------
-    name | string |  required  | Represents name of a account
-    address | string |  required  | Represents address of a account
-    image | Formdata |  required  | Represents image file of a account
+Parameter | Type     | Status     | Description
+--------- | -------  | ---------- | --------------------------------- |
+ name     | string   |  required  | Represents name of a account
+ address  | string   |  required  | Represents address of a account
+ image    | Formdata |  required  | Represents image file of a account
 
 <!-- END_09355645fc0ffe74ed6131e59d16b75b -->
 
