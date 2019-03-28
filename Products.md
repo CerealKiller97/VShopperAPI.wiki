@@ -3,7 +3,6 @@
 ### Get all products
 `GET api/products`
 
-
 <!-- END_86e0ac5d4f8ce9853bc22fd08f2a0109 -->
 
 <!-- START_05b4383f00fd57c4828a831e7057e920 -->
@@ -32,7 +31,7 @@ fetch(url, {
 ```
 
 
-### HTTP Request
+### Add new product
 `POST api/products`
 
 
@@ -43,10 +42,6 @@ fetch(url, {
 
 > Example request:
 
-```bash
-curl -X GET -G "http://localhost/api/products/{product}" 
-```
-
 ```javascript
 const url = new URL("http://localhost/api/products/{product}");
 
@@ -56,8 +51,9 @@ let headers = {
 }
 
 fetch(url, {
-    method: "GET",
+    method: "POST",
     headers: headers,
+    body: { data } 
 })
     .then(response => response.json())
     .then(json => console.log(json));
