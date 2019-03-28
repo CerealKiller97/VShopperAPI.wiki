@@ -1,7 +1,10 @@
 # Products
 
 ### Get all products
-`GET api/products`
+
+***
+
+[**ROUTE**] `GET api/products`
 
 **Query parameters**
 
@@ -100,63 +103,123 @@
   "total": 3,
   "currentPage": 1
 }
+```
+<!-- END_a285e63bc2d1a5b9428ae9aed745c779 -->
 
-<!-- END_86e0ac5d4f8ce9853bc22fd08f2a0109 -->
-
-<!-- START_05b4383f00fd57c4828a831e7057e920 -->
-## Store a newly created resource in storage.
-
-> Example request:
+<!-- START_b7842ce7893c09eb3c53713f82c2e12d -->
 
 ### Add new product
-`POST api/products`
+---
+[**ROUTE**] `POST api/products`
 
-<!-- END_05b4383f00fd57c4828a831e7057e920 -->
+**Body parameters**
 
-<!-- START_a285e63bc2d1a5b9428ae9aed745c779 -->
-## Display the specified resource.
-
-> Example request:
-
-```javascript
-const url = new URL("http://localhost/api/products/{product}");
-
-let headers = {
-    "Accept": "application/json",
-    "Content-Type": "application/json",
-}
-
-fetch(url, {
-    method: "POST",
-    headers: headers,
-    body: { data } 
-})
-    .then(response => response.json())
-    .then(json => console.log(json));
-```
+|Parameter         | Type    | Status    |       Description                               |
+|-----------------:|--------:|----------:|-------------------------------------------------|
+| unit_id          | int     | required  | Represent an unit (kg,pc.)                      |
+| vendor_id        | int     | required  | Represent an vendor (that delivers product)     |
+| product_type_id  | int     | required  | Represents product type (physical, digital)     |
+| name             | string  | required  | Represents product name                         |
+| description      | string  | required  | Represents product description                  |
+| categories       | array   | required  | Represents array of category id's               |
 
 
-
-> Response (401):
+> Response (201):
 
 ```json
 {
-    "message": "Unauthenticated."
+  "message": "Successfully added new product"
+}
+```
+> Response (404): **(multiple scenarios)**
+```json
+
+  #1 {
+   "error: "Unit not found"
+  }
+
+```
+```json
+  #2 {
+    "error": "Brand not found"
+  }
+```
+```json
+#3 {
+  "error": "Vendor not found"
 }
 ```
 
+```json
+#4 {
+  "error: "Product type not found"
+}
+
+```
+
+> Response (409):
+```json
+  "error": "One of categories does not exist"
+```
+
 ### Get all product's details
-`GET api/products/{product}`
+---
+[**ROUTE**] `GET api/products/{id}`
 
 
 |Parameter|Type  |  Status   |      Description            |
 |--------:|-----:|----------:|----------------------------:|
 | id      | int  |optional   | Represents an id of product |
 
+
+> Response (200)
+
+```json
+ {
+  "id": 7,
+  "name": "Xiaomi Mi A1",
+  "description": "Xiaomi Mi A1 telefon",
+  "brand": "Thrust",
+  "storages": [],
+  "price": 20000,
+  "discount": null,
+  "categories": [
+    {
+      "id": 1,
+      "name": "Phones"
+    },
+    {
+      "id": 3,
+      "name": "Hardware"
+    },
+    {
+      "id": 4,
+      "name": "Software"
+    }
+  ],
+  "images": []
+}
+```
+
 <!-- END_a285e63bc2d1a5b9428ae9aed745c779 -->
 
 <!-- START_b7842ce7893c09eb3c53713f82c2e12d -->
-## Update the specified resource in storage.
+### Update specific product
+
+---
+[**ROUTE**] `PUT api/products/{id}`
+
+**Query parameters**
+
+|Parameter|Type  |  Status   |      Description            |
+|--------:|-----:|----------:|----------------------------:|
+| id      | int  |optional   | Represents an id of product |
+
+**Body parameters**
+
+|Parameter|Type  |  Status   |      Description            |
+|--------:|-----:|----------:|----------------------------:|
+| id      | int  |optional   | Represents an id of product |
 
 > Example request:
 
