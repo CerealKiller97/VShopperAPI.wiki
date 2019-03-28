@@ -1,135 +1,25 @@
-# Dobro dosli na VShopperAPI wiki stranicu.
+# Welcome to VShopperAPI wiki
 
-### Rute:
+### Routes:
+* [Accounts](https://github.com/CerealKiller97/VShopperAPI/wiki/VShopperAPI/#accounts)
+* Products
+* Categories
 
----
-title: API Reference
+Welcome to VShopperAPI reference.
 
-language_tabs:
-- bash
-- javascript
-
-includes:
-
-search: true
-
-toc_footers:
-- <a href='http://github.com/mpociot/documentarian'>Documentation Powered by Documentarian</a>
----
-<!-- START_INFO -->
-# Info
-
-Welcome to the generated API reference.
-[Get Postman Collection](http://localhost/docs/collection.json)
+## **Disclaimer: all routes require Bearer Token autorization header**
 
 <!-- END_INFO -->
-
-#general
-<!-- START_a09d20357336aa979ecd8e3972ac9168 -->
-## Authorize a client to access the user&#039;s account.
-
-> Example request:
-
-```bash
-curl -X POST "http://localhost/oauth/token" 
-```
-
-```javascript
-const url = new URL("http://localhost/oauth/token");
-
-let headers = {
-    "Accept": "application/json",
-    "Content-Type": "application/json",
-}
-
-fetch(url, {
-    method: "POST",
-    headers: headers,
-})
-    .then(response => response.json())
-    .then(json => console.log(json));
-```
-
-
-### HTTP Request
-`POST oauth/token`
-
-
-<!-- END_a09d20357336aa979ecd8e3972ac9168 -->
-
-<!-- START_d6a56149547e03307199e39e03e12d1c -->
-## Get all of the authorized tokens for the authenticated user.
-
-> Example request:
-
-```bash
-curl -X GET -G "http://localhost/oauth/tokens" 
-```
-
-```javascript
-const url = new URL("http://localhost/oauth/tokens");
-
-let headers = {
-    "Accept": "application/json",
-    "Content-Type": "application/json",
-}
-
-fetch(url, {
-    method: "GET",
-    headers: headers,
-})
-    .then(response => response.json())
-    .then(json => console.log(json));
-```
-
-> Example response (401):
-
-```json
-{
-    "message": "Unauthenticated."
-}
-```
-
-### HTTP Request
-`GET oauth/tokens`
-
-
-<!-- END_d6a56149547e03307199e39e03e12d1c -->
-
-<!-- START_a9a802c25737cca5324125e5f60b72a5 -->
-## Delete the given token.
-
-> Example request:
-
-```bash
-curl -X DELETE "http://localhost/oauth/tokens/{token_id}" 
-```
-
-```javascript
-const url = new URL("http://localhost/oauth/tokens/{token_id}");
-
-let headers = {
-    "Accept": "application/json",
-    "Content-Type": "application/json",
-}
-
-fetch(url, {
-    method: "DELETE",
-    headers: headers,
-})
-    .then(response => response.json())
-    .then(json => console.log(json));
-```
-
-
-### HTTP Request
-`DELETE oauth/tokens/{token_id}`
 
 
 <!-- END_a9a802c25737cca5324125e5f60b72a5 -->
 
+# Accounts
+
 <!-- START_2aec2942df5caa3ceb291b37cb3f8441 -->
 ## Get authenticated user&#039;s info
+
+`GET api/accounts`
 
 > Example request:
 
@@ -153,7 +43,7 @@ fetch(url, {
     .then(json => console.log(json));
 ```
 
-> Example response (200):
+> Response (200):
 
 ```json
 {
@@ -163,15 +53,25 @@ fetch(url, {
     "address": "adress"
 }
 ```
-
-### HTTP Request
-`GET api/accounts`
-
-
 <!-- END_2aec2942df5caa3ceb291b37cb3f8441 -->
 
 <!-- START_2e3bad94a1c50a2d03acc0ec870caefa -->
 ## Add new account
+
+`POST api/accounts`
+
+#### Body Parameters 
+### **Content-Type** must be multipart/form-data!
+
+Parameter              | Type    | Status     | Description                                |
+---------------------- | ------- | ---------  | ------------------------------------------ |
+ name                  | string  |  required  | Represents name of a account               |
+ email                 | string  |  required  | Represents email of a account              |
+ password              | string  |  required  | Represents password of a account           |
+ password_confirmation | string  |  required  | Represents confirmed password of a account |
+ address               | string  |  required  | Represents address of a account            |
+ image                 | image   |  required  | Represents an image id of a account        |
+
 
 > Example request:
 
@@ -221,19 +121,6 @@ fetch(url, {
     "error": "Server error please try again"
 }
 ```
-
-### HTTP Request
-`POST api/accounts`
-
-#### Body Parameters
-
-Parameter | Type | Status | Description
---------- | ------- | ------- | ------- | -----------
-    name | string |  required  | Represents name of a account
-    email | string |  required  | Represents email of a account
-    password | string |  required  | Represents password of a account
-    address | string |  required  | Represents address of a account
-    image | image |  required  | Represents an image id of a account
 
 <!-- END_2e3bad94a1c50a2d03acc0ec870caefa -->
 
