@@ -159,7 +159,7 @@
 
 > Response (409):
 ```json
-  "error": "One of categories does not exist"
+  "error": "One or more categories doesn't exist"
 ```
 
 ### Get all product's details
@@ -169,7 +169,7 @@
 
 |Parameter|Type  |  Status   |      Description            |
 |--------:|-----:|----------:|----------------------------:|
-| id      | int  |optional   | Represents an id of product |
+| id      | int  | required  | Represents an id of product |
 
 
 > Response (200)
@@ -201,6 +201,13 @@
 }
 ```
 
+> Response (404):
+```json
+{
+  "error": "Product not found"
+}
+```
+
 <!-- END_a285e63bc2d1a5b9428ae9aed745c779 -->
 
 <!-- START_b7842ce7893c09eb3c53713f82c2e12d -->
@@ -213,73 +220,61 @@
 
 |Parameter|Type  |  Status   |      Description            |
 |--------:|-----:|----------:|----------------------------:|
-| id      | int  |optional   | Represents an id of product |
+| id      | int  | required  | Represents an id of product |
 
 **Body parameters**
 
-|Parameter|Type  |  Status   |      Description            |
-|--------:|-----:|----------:|----------------------------:|
-| id      | int  |optional   | Represents an id of product |
+|Parameter         | Type    | Status    |       Description                               |
+|-----------------:|--------:|----------:|-------------------------------------------------|
+| unit_id          | int     | required  | Represent an unit (kg,pc.)                      |
+| vendor_id        | int     | required  | Represent a vendor (that delivers product)      |
+| product_type_id  | int     | required  | Represents product type (physical, digital)     |
+| name             | string  | required  | Represents product name                         |
+| description      | string  | required  | Represents product description                  |
+| categories       | array   | required  | Represents an array of category id's            |
 
-> Example request:
+> Response (204): [No content]
 
-```bash
-curl -X PUT "http://localhost/api/products/{product}" 
+> Response (404): **(multiple scenarios)**
+```json
+
+  #1 {
+   "error: "Unit not found"
+  }
+
+```
+```json
+  #2 {
+    "error": "Brand not found"
+  }
+```
+```json
+#3 {
+  "error": "Vendor not found"
+}
 ```
 
-```javascript
-const url = new URL("http://localhost/api/products/{product}");
-
-let headers = {
-    "Accept": "application/json",
-    "Content-Type": "application/json",
+```json
+#4 {
+  "error: "Product type not found"
 }
 
-fetch(url, {
-    method: "PUT",
-    headers: headers,
-})
-    .then(response => response.json())
-    .then(json => console.log(json));
 ```
 
-
-### HTTP Request
-`PUT api/products/{product}`
-
-`PATCH api/products/{product}`
-
+> Response (409):
+```json
+  "error": "One of categories does not exist"
+```
 
 <!-- END_b7842ce7893c09eb3c53713f82c2e12d -->
 
 <!-- START_1d809ca5e8b10fa7fdc75d04506a55ea -->
-## Remove the specified resource from storage.
-
-> Example request:
-
-```bash
-curl -X DELETE "http://localhost/api/products/{product}" 
-```
-
-```javascript
-const url = new URL("http://localhost/api/products/{product}");
-
-let headers = {
-    "Accept": "application/json",
-    "Content-Type": "application/json",
-}
-
-fetch(url, {
-    method: "DELETE",
-    headers: headers,
-})
-    .then(response => response.json())
-    .then(json => console.log(json));
-```
+## Remove the specific product
 
 
-### HTTP Request
-`DELETE api/products/{product}`
+
+
+[**ROUTE**] `DELETE api/products/{product}`
 
 
 <!-- END_1d809ca5e8b10fa7fdc75d04506a55ea -->
