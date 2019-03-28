@@ -3,6 +3,104 @@
 ### Get all products
 `GET api/products`
 
+**Query parameters**
+
+|Parameter | Type    | Status |       Description             |
+|---------:|--------:|-------:|-------------------------------|
+| perPage  | int     |optional| Amount of products per page   |
+| page     | int     |optional| Get products from wanted page |
+| name     | string  |optional| Search products by name       |
+
+> Response (200):
+
+```json
+{
+  "data": [
+    {
+      "id": 6,
+      "name": "Thrust tastatura",
+      "description": "Komp iz 2012",
+      "brand": "Thrust",
+      "storages": [
+        {
+          "type": "hangar",
+          "address": "Hangar Luka",
+          "quantity": 150,
+          "unit": "pc."
+        }
+      ],
+      "price": 12200,
+      "discount": null,
+      "categories": [
+        {
+          "id": 3,
+          "name": "Hardware"
+        }
+      ],
+      "images": [
+        {
+          "id": 6,
+          "src": "images\/1553726063wilson3x3.jpeg"
+        },
+        {
+          "id": 7,
+          "src": "images\/1553726063images.jpeg"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Xiaomi Mi A1",
+      "description": "Xiaomi Mi A1 telefon",
+      "brand": "Thrust",
+      "storages": [],
+      "price": 20000,
+      "discount": null,
+      "categories": [
+        {
+          "id": 1,
+          "name": "Phones"
+        },
+        {
+          "id": 3,
+          "name": "Hardware"
+        },
+        {
+          "id": 4,
+          "name": "Software"
+        }
+      ],
+      "images": []
+    },
+    {
+      "id": 8,
+      "name": "Xiaomi Mi A2",
+      "description": "Xiaomi Mi A2 telefon",
+      "brand": "Thrust",
+      "storages": [],
+      "price": 63000,
+      "discount": null,
+      "categories": [
+        {
+          "id": 1,
+          "name": "Phones"
+        },
+        {
+          "id": 3,
+          "name": "Hardware"
+        },
+        {
+          "id": 4,
+          "name": "Software"
+        }
+      ],
+      "images": []
+    }
+  ],
+  "total": 3,
+  "currentPage": 1
+}
+
 <!-- END_86e0ac5d4f8ce9853bc22fd08f2a0109 -->
 
 <!-- START_05b4383f00fd57c4828a831e7057e920 -->
@@ -10,30 +108,8 @@
 
 > Example request:
 
-```bash
-curl -X POST "http://localhost/api/products" 
-```
-
-```javascript
-const url = new URL("http://localhost/api/products");
-
-let headers = {
-    "Accept": "application/json",
-    "Content-Type": "application/json",
-}
-
-fetch(url, {
-    method: "POST",
-    headers: headers,
-})
-    .then(response => response.json())
-    .then(json => console.log(json));
-```
-
-
 ### Add new product
 `POST api/products`
-
 
 <!-- END_05b4383f00fd57c4828a831e7057e920 -->
 
@@ -59,7 +135,9 @@ fetch(url, {
     .then(json => console.log(json));
 ```
 
-> Example response (401):
+
+
+> Response (401):
 
 ```json
 {
@@ -67,9 +145,13 @@ fetch(url, {
 }
 ```
 
-### HTTP Request
+### Get all product's details
 `GET api/products/{product}`
 
+
+|Parameter|Type  |  Status   |      Description            |
+|--------:|-----:|----------:|----------------------------:|
+| id      | int  |optional   | Represents an id of product |
 
 <!-- END_a285e63bc2d1a5b9428ae9aed745c779 -->
 
