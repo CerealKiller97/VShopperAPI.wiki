@@ -1,7 +1,7 @@
 # Welcome to VShopperAPI wiki
 
 ### Routes:
-* [Accounts](https://github.com/CerealKiller97/VShopperAPI/wiki/VShopperAPI/#accounts)
+* [Accounts](https://github.com/CerealKiller97/VShopperAPI/wiki/Accounts)
 * [Products](https://github.com/CerealKiller97/VShopperAPI/wiki/VShopperAPI/#products)
 * [Categories](https://github.com/CerealKiller97/VShopperAPI/wiki/VShopperAPI/#categories)
 * [Brands](https://github.com/CerealKiller97/VShopperAPI/wiki/VShopperAPI/#brands)
