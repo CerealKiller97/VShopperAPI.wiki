@@ -2,30 +2,9 @@
 
 <!-- START_2aec2942df5caa3ceb291b37cb3f8441 -->
 ## Get authenticated user&#039;s info
+---
 
-`GET api/accounts`
-
-> Example request:
-
-```bash
-curl -X GET -G "http://localhost/api/accounts" 
-```
-
-```javascript
-const url = new URL("http://localhost/api/accounts");
-
-let headers = {
-    "Accept": "application/json",
-    "Content-Type": "application/json",
-}
-
-fetch(url, {
-    method: "GET",
-    headers: headers,
-})
-    .then(response => response.json())
-    .then(json => console.log(json));
-```
+[**ROUTE**] `GET api/accounts`
 
 > Response (200):
 
@@ -41,11 +20,11 @@ fetch(url, {
 
 <!-- START_2e3bad94a1c50a2d03acc0ec870caefa -->
 ## Add new account
-
-`POST api/accounts`
+---
+[**ROUTE**] `POST api/accounts`
 
 #### Body Parameters 
-### **Content-Type** must be multipart/form-data!
+- **Content-Type** must be multipart/form-data!
 
 Parameter              | Type    | Status     | Description                                |
 ---------------------- | ------- | ---------  | ------------------------------------------ |
@@ -55,41 +34,6 @@ Parameter              | Type    | Status     | Description                     
  password_confirmation | string  |  required  | Represents confirmed password of a account |
  address               | string  |  required  | Represents address of a account            |
  image                 | image   |  required  | Represents an image id of a account        |
-
-
-> Example request:
-
-```bash
-curl -X POST "http://localhost/api/accounts" \
-    -H "Content-Type: application/json" \
-    -d '{"name":"OxUNk1IebJf6BswA","email":"0OPUxM69H1mS1tPS","password":"HirWRsyQK2IQ0Q9x","address":"z2mHzvKIRnUQmuIY","image":"fjTs7mtjUyEl9q6n"}'
-
-```
-
-```javascript
-const url = new URL("http://localhost/api/accounts");
-
-let headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-}
-
-let body = {
-    "name": "OxUNk1IebJf6BswA",
-    "email": "0OPUxM69H1mS1tPS",
-    "password": "HirWRsyQK2IQ0Q9x",
-    "address": "z2mHzvKIRnUQmuIY",
-    "image": "fjTs7mtjUyEl9q6n"
-}
-
-fetch(url, {
-    method: "POST",
-    headers: headers,
-    body: body
-})
-    .then(response => response.json())
-    .then(json => console.log(json));
-```
 
 > Example response (201):
 
@@ -110,33 +54,15 @@ fetch(url, {
 
 <!-- START_9b44b4cf3baf08caef7a0b0feb798b91 -->
 ## Get specific account info
+---
 
-> Example request:
+[**ROUTE**] `api/account/{id}`
 
-```bash
-curl -X GET -G "http://localhost/api/accounts/{account}" 
-```
+**Query parameters**
 
-```javascript
-const url = new URL("http://localhost/api/accounts/{account}");
-
-    let params = {
-            "id": "4",
-        };
-    Object.keys(params).forEach(key => url.searchParams.append(key, params[key]));
-
-let headers = {
-    "Accept": "application/json",
-    "Content-Type": "application/json",
-}
-
-fetch(url, {
-    method: "GET",
-    headers: headers,
-})
-    .then(response => response.json())
-    .then(json => console.log(json));
-```
+|Parameter| Type | Status    | Description              | 
+|--------:|-----:| ---------:| ------------------------:| 
+|    id   |  int |  required | The id of the account    |
 
 > Example response (200):
 
@@ -163,51 +89,20 @@ fetch(url, {
 }
 ```
 
-### HTTP Request
-`GET api/accounts/{account}`
-
-#### Query Parameters
-
-|Parameter| Type | Status    | Description              | 
-|--------:|-----:| ---------:| ------------------------:| 
-|    id   |  int |  required | The id of the account    |
-
 <!-- END_9b44b4cf3baf08caef7a0b0feb798b91 -->
 
 <!-- START_09355645fc0ffe74ed6131e59d16b75b -->
 ## Update the authenticated user&#039;s account
+---
+[ROUTE] `PUT api/accounts`
 
-> Example request:
+**Body parameters**
 
-```bash
-curl -X PUT "http://localhost/api/accounts/{account}" \
-    -H "Content-Type: application/json" \
-    -d '{"name":"QkEp6EtE7ZTcDCpI","address":"cvGT9doxYxhI6Tzf","image":"VivVZCIU8CnPWZf4"}'
-
-```
-
-```javascript
-const url = new URL("http://localhost/api/accounts/{account}");
-
-let headers = {
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-}
-
-let body = {
-    "name": "QkEp6EtE7ZTcDCpI",
-    "address": "cvGT9doxYxhI6Tzf",
-    "image": "VivVZCIU8CnPWZf4"
-}
-
-fetch(url, {
-    method: "PUT",
-    headers: headers,
-    body: body
-})
-    .then(response => response.json())
-    .then(json => console.log(json));
-```
+Parameter              | Type    | Status     | Description                                |
+---------------------- | ------- | ---------  | ------------------------------------------ |
+ name                  | string  |  required  | Represents name of a account               |
+ address               | string  |  required  | Represents address of a account            |
+ image                 | image   |  required  | Represents an image id of a account        |
 
 > Response (204) [No Content]
 
@@ -220,94 +115,34 @@ fetch(url, {
 }
 ```
 
-### HTTP Request
-`PUT api/accounts/{account}`
+### Update authenticated user's password
+---
+[ROUTE] `PATCH api/accounts`
 
-`PATCH api/accounts/{account}`
+ **Body Parameters**
 
-#### Body Parameters
+Parameter              | Type     | Status     | Description
+---------------------- | -------  | ---------- | ------------------------------------------ |
+ password              | string   |  required  | Represents password of a account           |
+ password_confirmation | string   |  required  | Represents confirmed password of a account |
 
-Parameter | Type     | Status     | Description
---------- | -------  | ---------- | --------------------------------- |
- name     | string   |  required  | Represents name of a account
- address  | string   |  required  | Represents address of a account
- image    | Formdata |  required  | Represents image file of a account
+>
 
 <!-- END_09355645fc0ffe74ed6131e59d16b75b -->
 
 <!-- START_63ade56ead934b427331840fb76fdbae -->
 ## Deactivate authenticated user&#039;s account
+---
 
-> Example request:
+[ROUTE] `api/accounts`
 
-```bash
-curl -X DELETE "http://localhost/api/accounts/{account}" 
-```
+> Response (204): [No content]
 
-```javascript
-const url = new URL("http://localhost/api/accounts/{account}");
 
-let headers = {
-    "Accept": "application/json",
-    "Content-Type": "application/json",
-}
-
-fetch(url, {
-    method: "DELETE",
-    headers: headers,
-})
-    .then(response => response.json())
-    .then(json => console.log(json));
-```
-
-> Example response (204):
-
-```json
-{}
-```
-> Example response (500):
+> Response (500):
 
 ```json
 {
     "error": "Server error, plase try again"
-}
-```
-
-### HTTP Request
-`DELETE api/accounts/{account}`
-
-
-<!-- END_63ade56ead934b427331840fb76fdbae -->
-
-<!-- START_86e0ac5d4f8ce9853bc22fd08f2a0109 -->
-## Display a listing of the resource.
-
-> Example request:
-
-```bash
-curl -X GET -G "http://localhost/api/products" 
-```
-
-```javascript
-const url = new URL("http://localhost/api/products");
-
-let headers = {
-    "Accept": "application/json",
-    "Content-Type": "application/json",
-}
-
-fetch(url, {
-    method: "GET",
-    headers: headers,
-})
-    .then(response => response.json())
-    .then(json => console.log(json));
-```
-
-> Example response (401):
-
-```json
-{
-    "message": "Unauthenticated."
 }
 ```
