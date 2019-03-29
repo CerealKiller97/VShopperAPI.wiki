@@ -59,9 +59,9 @@
 
 **Query Parameters**
 
-Parameter | Status     | Description
-----------|------------|--------------------
-    id    |  required  | The id of the brand
+|Parameter | Status     | Description         |
+|----------|------------|-------------------- |
+|    id    |  required  | The id of the brand |
 
 > Response (200):
 
