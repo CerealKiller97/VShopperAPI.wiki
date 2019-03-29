@@ -1,4 +1,4 @@
-# Welcome to VShopperAPI wiki
+# Welcome to VShopperAPI version 0.1 wiki
 
 ### Routes:
 * [Accounts](https://github.com/CerealKiller97/VShopperAPI/wiki/Accounts)
