@@ -126,11 +126,6 @@ Parameter | Status     | Description
 |----------|------------|-------------------- |
 |    id    |  required  | The id of the brand |
 
-**Body parameters**
-
-|Parameter | Status     | Description           |
-|----------|------------|--------------------   |
-|    name  | required   | Represents brand name |
 
 > Response (204): [No content]
 
